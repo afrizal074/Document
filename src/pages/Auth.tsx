@@ -49,6 +49,8 @@ const Auth = () => {
         error.errors.forEach((err) => {
           toast.error(err.message);
         });
+      } else {
+        toast.error(error instanceof Error ? error.message : "Terjadi kesalahan tak terduga");
       }
     } finally {
       setLoading(false);
@@ -65,7 +67,16 @@ const Auth = () => {
       const { error } = await signIn(validated.email, validated.password);
       
       if (error) {
-        toast.error("Invalid email or password");
+        const msg: string = error.message || "";
+        if (msg.includes("Invalid login credentials")) {
+          toast.error("Email atau password salah.");
+        } else if (msg.includes("Email not confirmed")) {
+          toast.error("Email belum dikonfirmasi. Cek inbox/spam email kamu.");
+        } else if (error.name === "AuthRetryableFetchError" || msg.toLowerCase().includes("fetch")) {
+          toast.error("Tidak bisa terhubung ke server login. Cek koneksi atau status backend (Supabase).");
+        } else {
+          toast.error(msg || "Gagal login");
+        }
       } else {
         toast.success("Welcome back!");
       }
@@ -74,6 +85,8 @@ const Auth = () => {
         error.errors.forEach((err) => {
           toast.error(err.message);
         });
+      } else {
+        toast.error(error instanceof Error ? error.message : "Terjadi kesalahan tak terduga");
       }
     } finally {
       setLoading(false);

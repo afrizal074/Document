@@ -22,7 +22,7 @@ const Index = () => {
             <div className="w-10 h-10 rounded-lg bg-gradient-primary flex items-center justify-center">
               <Shield className="w-6 h-6 text-primary-foreground" />
             </div>
-            <h1 className="text-xl font-bold">SecureVault</h1>
+            <h1 className="text-xl font-bold">Private</h1>
           </div>
           <Button onClick={() => navigate("/auth")}>
             <Lock className="w-4 h-4 mr-2" />
